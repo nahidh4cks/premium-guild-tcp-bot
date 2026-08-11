@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>NAHID X ARIYAN GULID TCP</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Orbitron:wght@900&family=Russo+One&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    background:#000;
+    overflow:hidden;
+    font-family:'Orbitron',sans-serif;
+}
+
+/* =========================
+   START LOADING SCREEN
+========================= */
+
+#loading-screen{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:opacity .7s ease, visibility .7s ease;
+}
+
+.loading-logo{
+    font-family:'Black Ops One',cursive;
+    font-size:38px;
+    color:#fff;
+    letter-spacing:4px;
+    text-shadow:
+        4px 4px 0 #ff0000,
+        0 0 25px rgba(255,0,0,.7);
+    animation:loadingPulse 1.2s infinite alternate;
+}
+
+.loading-sub{
+    margin-top:12px;
+    color:#ff0000;
+    font-family:'Russo One';
+    font-size:12px;
+    letter-spacing:4px;
+}
+
+.loading-bar{
+    width:220px;
+    height:5px;
+    margin-top:25px;
+    background:#220000;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+.loading-progress{
+    width:0%;
+    height:100%;
+    background:#ff0000;
+    box-shadow:0 0 15px #ff0000;
+    animation:loadingProgress 2.8s forwards;
+}
+
+.loading-percent{
+    margin-top:10px;
+    color:#fff;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+@keyframes loadingProgress{
+    from{width:0%}
+    to{width:100%}
+}
+
+@keyframes loadingPulse{
+    from{transform:scale(.95)}
+    to{transform:scale(1.05)}
+}
+
+/* =========================
+   INTRO
+========================= */
+
+#intro-screen{
+    position:fixed;
+    inset:0;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+    transition:transform .8s cubic-bezier(.7,0,.3,1);
+}
+
+.embers{
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at center,#1a0000 0%,#000 80%);
+    z-index:1;
+}
+
+.crosshair{
+    position:absolute;
+    width:100px;
+    height:100px;
+    border:2px solid rgba(255,0,0,.4);
+    border-radius:50%;
+    animation:target-lock 1.5s ease-out forwards;
+    opacity:0;
+    z-index:2;
+}
+
+@keyframes target-lock{
+    0%{
+        transform:scale(5);
+        opacity:0;
+    }
+    80%{
+        transform:scale(1);
+        opacity:1;
+        border-color:#ff0000;
+    }
+    100%{
+        transform:scale(1.2);
+        opacity:0;
+    }
+}
+
+/* =========================
+   NAME
+========================= */
+
+.text-box{
+    position:relative;
+    text-align:center;
+    z-index:5;
+    margin-bottom:20px;
+}
+
+.name-nahid{
+    font-family:'Black Ops One',cursive;
+    font-size:clamp(2.3rem,10vw,5rem);
+    color:#fff;
+    letter-spacing:6px;
+    text-transform:uppercase;
+    opacity:0;
+    animation:
+        slam-name .5s forwards 1.2s,
+        glow-pulse 3s infinite ease-in-out 1.7s;
+}
+
+@keyframes slam-name{
+    0%{
+        transform:scale(5);
+        opacity:0;
+        filter:blur(20px);
+    }
+    100%{
+        transform:scale(1);
+        opacity:1;
+        filter:blur(0);
+    }
+}
+
+@keyframes glow-pulse{
+    0%,100%{
+        text-shadow:5px 5px 0 #ff0000;
+    }
+    50%{
+        text-shadow:
+            5px 5px 0 #ff0000,
+            0 0 20px rgba(255,0,0,.6);
+    }
+}
+
+.ff-title{
+    font-size:1.5rem;
+    color:#ffbd00;
+    letter-spacing:10px;
+    margin-top:10px;
+    opacity:0;
+    animation:slide-in .5s forwards 1.7s;
+}
+
+@keyframes slide-in{
+    from{
+        transform:translateX(-100px);
+        opacity:0;
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+.version-tag{
+    background:#ff0000;
+    color:white;
+    padding:5px 22px;
+    font-size:1rem;
+    display:inline-block;
+    margin-top:20px;
+    clip-path:polygon(
+        10% 0,
+        100% 0,
+        90% 100%,
+        0 100%
+    );
+    opacity:0;
+    animation:fade-up .5s forwards 2.2s;
+    font-weight:bold;
+}
+
+@keyframes fade-up{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   TELEGRAM BUTTON
+========================= */
+
+#telegram-btn{
+    position:relative;
+    z-index:20;
+    margin-top:20px;
+    padding:13px 25px;
+    border:2px solid #ff0000;
+    border-radius:8px;
+    color:#fff;
+    background:rgba(255,0,0,.08);
+    font-family:'Russo One';
+    font-size:12px;
+    letter-spacing:1px;
+    text-decoration:none;
+    box-shadow:0 0 15px rgba(255,0,0,.4);
+    opacity:0;
+    animation:telegramShow .7s forwards 2.7s;
+    transition:.2s;
+}
+
+#telegram-btn:active{
+    transform:scale(.94);
+    background:#ff0000;
+}
+
+@keyframes telegramShow{
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* =========================
+   TAP BUTTON
+========================= */
+
+#tap-wrapper{
+    position:relative;
+    z-index:10;
+    opacity:0;
+    animation:fadeInBtn .8s forwards 3.2s;
+    cursor:pointer;
+    margin-top:30px;
+}
+
+@keyframes fadeInBtn{
+    from{
+        opacity:0;
+        transform:scale(.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.energy-btn{
+    width:150px;
+    height:150px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.ring-outer{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border:4px solid #fff;
+    border-radius:50%;
+    animation:
+        spin 2s linear infinite,
+        rgb-lighting 3s linear infinite;
+}
+
+.ring-inner{
+    position:absolute;
+    width:80%;
+    height:80%;
+    border:3px solid #fff;
+    border-radius:50%;
+    animation:
+        spin-reverse 1.5s linear infinite,
+        rgb-lighting 3s linear infinite reverse;
+}
+
+.core{
+    width:65%;
+    height:65%;
+    background:#000;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid #fff;
+    animation:
+        pulse 1s infinite alternate,
+        rgb-lighting 3s linear infinite;
+}
+
+.tap-text{
+    color:#fff;
+    font-size:14px;
+    font-family:'Russo One';
+    text-align:center;
+}
+
+@keyframes rgb-lighting{
+    0%{
+        border-color:#ff0000;
+        box-shadow:0 0 15px #ff0000;
+    }
+    33%{
+        border-color:#00ff00;
+        box-shadow:0 0 15px #00ff00;
+    }
+    66%{
+        border-color:#0000ff;
+        box-shadow:0 0 15px #0000ff;
+    }
+    100%{
+        border-color:#ff0000;
+        box-shadow:0 0 15px #ff0000;
+    }
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}
+}
+
+@keyframes spin-reverse{
+    from{transform:rotate(360deg)}
+    to{transform:rotate(0deg)}
+}
+
+@keyframes pulse{
+    from{transform:scale(.95)}
+    to{transform:scale(1.05)}
+}
+
+/* =========================
+   WEBSITE
+========================= */
+
+#web-wrapper{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000;
+    overflow:hidden;
+}
+
+#app-iframe{
+    width:100%;
+    height:calc(100% + 55px);
+    border:none;
+    position:absolute;
+    top:0;
+    left:0;
+    transform:scale(1.01);
+    transform-origin:top center;
+}
+
+#loader-overlay{
+    position:absolute;
+    inset:0;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:5000;
+    color:#ff0000;
+    font-family:'Russo One';
+    transition:opacity .5s;
+}
+
+.spinner{
+    width:40px;
+    height:40px;
+    border:4px solid #220000;
+    border-top:4px solid #ff0000;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     START LOADING
+========================= -->
+
+<div id="loading-screen">
+
+    <div class="loading-logo">
+        NAHID H4CKS
+    </div>
+
+    <div class="loading-sub">
+        SYSTEM INITIALIZING
+    </div>
+
+    <div class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+
+    <div class="loading-percent" id="loading-percent">
+        0%
+    </div>
+
+</div>
+
+
+<!-- =========================
+     INTRO SCREEN
+========================= -->
+
+<div id="intro-screen">
+
+    <div class="embers"></div>
+
+    <div class="crosshair"></div>
+
+    <div class="text-box">
+
+        <h1 class="name-nahid">
+            NAHIDXARIYAN
+        </h1>
+
+        <h2 class="ff-title">
+            PREMIUM
+        </h2>
+
+        <div class="version-tag">
+            GULID TCP BOT
+        </div>
+
+    </div>
+
+
+    <!-- TELEGRAM -->
+
+    <a
+        id="telegram-btn"
+        href="#"
+        onclick="openTelegram(event)"
+    >
+        ✈ JOIN MY TELEGRAM CHANNEL
+    </a>
+
+
+    <!-- TAP START -->
+
+    <div id="tap-wrapper" onclick="startApp()">
+
+        <div class="energy-btn">
+
+            <div class="ring-outer"></div>
+
+            <div class="ring-inner"></div>
+
+            <div class="core">
+
+                <div class="tap-text">
+                    TAP TO<br>
+                    START
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     WEBSITE AREA
+========================= -->
+
+<div id="web-wrapper">
+
+    <div id="loader-overlay">
+
+        <div class="spinner"></div>
+
+        <p style="letter-spacing:3px;font-size:11px;">
+            SYSTEM LOADING...
+        </p>
+
+    </div>
+
+    <iframe
+        id="app-iframe"
+        src=""
+    ></iframe>
+
+</div>
+
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<audio id="bg-music" loop>
+    <source
+        src="https://image2url.com/r2/default/audio/1770380186370-7891b55e-e401-418a-b9ac-79926d6eddad.mp3"
+        type="audio/mpeg"
+    >
+</audio>
+
+
+<script>
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const music =
+    document.getElementById("bg-music");
+
+const intro =
+    document.getElementById("intro-screen");
+
+const webArea =
+    document.getElementById("web-wrapper");
+
+const iframe =
+    document.getElementById("app-iframe");
+
+const loader =
+    document.getElementById("loader-overlay");
+
+const loadingScreen =
+    document.getElementById("loading-screen");
+
+const loadingPercent =
+    document.getElementById("loading-percent");
+
+
+/* =========================
+   LOADING PERCENT
+========================= */
+
+let percent = 0;
+
+const percentTimer = setInterval(() => {
+
+    percent++;
+
+    loadingPercent.innerText =
+        percent + "%";
+
+    if(percent >= 100){
+
+        clearInterval(percentTimer);
+
+    }
+
+}, 28);
+
+
+/* =========================
+   INITIAL LOADING
+========================= */
+
+setTimeout(() => {
+
+    loadingScreen.style.opacity = "0";
+    loadingScreen.style.visibility = "hidden";
+
+    setTimeout(() => {
+
+        loadingScreen.style.display = "none";
+
+    },700);
+
+},3000);
+
+
+/* =========================
+   TELEGRAM
+========================= */
+
+function openTelegram(event){
+
+    event.preventDefault();
+
+    const telegram =
+        "https://" + "t.me/" + "nahidh4cks";
+
+    window.open(
+        telegram,
+        "_blank"
+    );
+}
+
+
+/* =========================
+   START APP
+========================= */
+
+function startApp(){
+
+    /* Music */
+    music.play().catch(() => {});
+
+
+    /* Website */
+    iframe.src =
+        "https://" + "mrkalpha.tech";
+
+
+    /* Show website */
+    webArea.style.display =
+        "block";
+
+
+    /* Slide intro */
+    intro.style.transform =
+        "translateY(-100%)";
+
+
+    /* Fail-safe loader */
+    setTimeout(() => {
+
+        loader.style.opacity = "0";
+
+        setTimeout(() => {
+
+            loader.style.display =
+                "none";
+
+        },500);
+
+    },7000);
+
+}
+
+
+/* =========================
+   IFRAME LOADED
+========================= */
+
+iframe.onload = function(){
+
+    loader.style.opacity =
+        "0";
+
+    setTimeout(() => {
+
+        loader.style.display =
+            "none";
+
+    },500);
+
+};
+
+</script>
+
+</body>
+</html>
